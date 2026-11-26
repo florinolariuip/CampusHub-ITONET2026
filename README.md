@@ -19,7 +19,10 @@ CampusHub/
 │   └── Registrations/   # Registration entity
 ├── Feature/Events/       # Vertical-slice feature handlers and endpoints
 │   ├── CreateEvent/
-│   └── GetEventById/
+│   ├── GetEventById/
+│   ├── GetEvents/
+│   └── PublishEvent/
+├── Feature/Registrations/ # Registration command and "my registrations" query
 └── Infrastructure/
     └── Persistence/      # EF Core DbContext, entity configurations, repository implementations
 ```
@@ -29,7 +32,16 @@ CampusHub/
 | Method | Route            | Description          |
 |--------|------------------|----------------------|
 | POST   | `/events`        | Create a new event   |
-| GET    | `/events/{id}`   | Get event by ID      |
+| GET    | `/events`        | List events (filtered, paged) |
+| GET    | `/events/{id}`   | Get event details    |
+| POST   | `/events/{id}/publish` | Publish an event |
+| POST   | `/registrations` | Register a participant for an event |
+| GET    | `/participants/{participantId}/registrations` | List a participant's registrations |
+
+### GET /events — Query parameters
+
+All are optional: `page` (default 1), `pageSize` (default 20, max 100), `type`, `status`, `fromUtc`, `toUtc`.
+An event is returned if it overlaps the `[fromUtc, toUtc]` interval.
 
 ### POST /events — Request body
 

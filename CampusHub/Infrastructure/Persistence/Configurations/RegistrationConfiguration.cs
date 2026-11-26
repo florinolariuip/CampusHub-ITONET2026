@@ -19,7 +19,7 @@ public class RegistrationConfiguration : IEntityTypeConfiguration<Registration>
             .HasConversion<string>();
 
         builder.HasOne<Event>()
-            .WithMany()
+            .WithMany(e => e.Registrations)
             .HasForeignKey(r => r.EventId)
             .OnDelete(DeleteBehavior.Cascade);
 

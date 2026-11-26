@@ -26,4 +26,7 @@ public sealed class Result<T>
     
     // Implicit conversion from T to Result<T>
     public static implicit operator Result<T>(T value) => Success(value);
+
+    // Implicit conversion from Error to Result<T>
+    public static implicit operator Result<T>(Error error) => Failure(error);
 }

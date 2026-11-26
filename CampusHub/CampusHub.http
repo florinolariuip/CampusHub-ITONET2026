@@ -1,6 +1,12 @@
 @CampusHub_HostAddress = http://localhost:5103
+@participantId = 00000000-0000-0000-0000-000000000000
 
-GET {{CampusHub_HostAddress}}/weatherforecast/
+### List events (filtered, paged)
+GET {{CampusHub_HostAddress}}/events?page=1&pageSize=10&type=Workshop
+Accept: application/json
+
+### My registrations
+GET {{CampusHub_HostAddress}}/participants/{{participantId}}/registrations
 Accept: application/json
 
 ###
