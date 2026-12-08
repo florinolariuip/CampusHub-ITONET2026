@@ -1,4 +1,5 @@
 using CampusHub.Common.CQRS;
+using CampusHub.Common.Errors;
 using CampusHub.Domain.Common;
 using CampusHub.Domain.Events;
 using CampusHub.Domain.Participants;
@@ -25,6 +26,9 @@ builder.Services.AddScoped<IEventRepository, EventRepository>();
 builder.Services.AddScoped<IParticipantRepository, ParticipantRepository>();
 builder.Services.AddScoped<IRegistrationRepository, RegistrationRepository>();
 
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
+
 builder.Services.AddHandlers(typeof(Program).Assembly);
 
 var app = builder.Build();
@@ -40,6 +44,8 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+app.UseExceptionHandler();
+app.UseStatusCodePages();
 app.UseHttpsRedirection();
 
 var events = app.MapGroup("/events");
